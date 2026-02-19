@@ -1,0 +1,45 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
+class ProgramaVacunacion
+{
+    static void Main()
+    {
+        // Crear conjunto de ciudadanos
+        HashSet<string> ciudadanos = new HashSet<string>();
+        for (int i = 1; i <= 500; i++)
+        {
+            ciudadanos.Add("Ciudadano " + i);
+        }
+
+        // Crear conjunto Pfizer
+        HashSet<string> pfizer = new HashSet<string>();
+        for (int i = 1; i <= 75; i++)
+        {
+            pfizer.Add("Ciudadano " + i);
+        }
+
+        // Crear conjunto AstraZeneca
+        HashSet<string> astra = new HashSet<string>();
+        for (int i = 50; i < 125; i++)
+        {
+            astra.Add("Ciudadano " + i);
+        }
+
+        // Operaciones de conjuntos
+        var ambas = pfizer.Intersect(astra);
+        var soloPfizer = pfizer.Except(astra);
+        var soloAstra = astra.Except(pfizer);
+        var vacunados = pfizer.Union(astra);
+        var noVacunados = ciudadanos.Except(vacunados);
+
+        // Mostrar resultados
+        Console.WriteLine("Ciudadanos NO vacunados: " + noVacunados.Count());
+        Console.WriteLine("Ciudadanos con ambas dosis: " + ambas.Count());
+        Console.WriteLine("Solo Pfizer: " + soloPfizer.Count());
+        Console.WriteLine("Solo AstraZeneca: " + soloAstra.Count());
+
+        Console.ReadKey();
+    }
+}
